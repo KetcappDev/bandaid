@@ -1,0 +1,33 @@
+[package]
+name = "bandaid-launcher"
+version = "0.1.0"
+edition = "2024"
+description = "bandaid's launcher in egui: options.ini, presets, game-dir.txt and the start of the game, mouse-first."
+publish = false
+
+# Its own workspace, apart from the game's.
+[workspace]
+
+[[bin]]
+name = "Bandaid"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts"] }
+# Already in Cargo.lock (eframe uses it): the window's HWND, for its backdrop.
+raw-window-handle = "0.6.2"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true

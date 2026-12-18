@@ -1,0 +1,4 @@
+Inter 4.1 by Rasmus Andersson (SIL Open Font License 1.1, LICENSE.txt), from
+https://github.com/rsms/inter tag v4.1 (commit e3a3d4c57d5ecc01453a575621882a384c1995a3):
+docs/font-files/InterVariable.ttf, unmodified
+(sha256 4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf). Built into crates/larp-imgui.

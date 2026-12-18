@@ -1,0 +1,24 @@
+Bandaid 0.0.3
+
+What changed since 0.0.2
+  - Shaders: newer translator changes, and an instruction reverter
+    that undoes what the console's compiler wrote for its own chip (reciprocal divides, zero-guarded multiplies,
+    clamps, operand masks, waterfall loops, offset bounds) in every shader. It is on in play-set.txt
+    (LARP_SHADER_REVERT=0x5000001f); LARP_SHADER_REVERT=0 there turns it off.
+  - No replacement shaders: the package has no bin\shader-replace and play-set.txt sets LARP_SHADER_REPLACE=0.
+    Every shader is translated.
+  - Measured at 1920x1080, DLSS Quality, downtown panning: the card's work a frame went from
+    20.2 ms to 18.4 ms. Where the processor sets the frame rate, the frame rate stays the same.
+  - The first start compiles every pipeline again (the shaders changed): about 20 minutes on a six-core processor.
+  - F10 menu: the Threads page.
+  - F9, compact step: a new counter, a rounded pill at the top left. It shows the frame rate on the screen (with
+    frame generation the shown rate, and after it the rate the game makes), the game's share of the processor,
+    the longer of the game's update and render in ms, and how busy the card is. An amber mark appears
+    after the processor's figures while Windows reports a power or heat limit on the processor.
+
+Known
+  - The plain multiply is not what the console computes where one factor is zero and the other infinite or NaN.
+    The picture was checked by day in the city; night, interiors, weather and water were not.
+  - The counter's limit mark is what Windows reports against its highest reading since the game started. A
+    processor that slows itself without telling Windows does not show, and neither does a PC that is limited
+    from the start. There is no such figure for the card.

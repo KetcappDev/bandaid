@@ -1,0 +1,31 @@
+Third-party files in this package
+
+Bandaid itself (bin\larp.exe, bin\launch.ps1, Bandaid.exe) is under the GNU GPL v3 or later (LICENSE); its source
+ships as a separate folder. Upstream projects whose code it carries are credited in CREDITS.md.
+
+The files below belong to their makers and are included unmodified, as their licences allow for redistribution
+with an application. SHA256SUMS.txt pins each file in this package.
+
+bin\D3D12\D3D12Core.dll, d3d12SDKLayers.dll
+    Microsoft DirectX 12 Agility SDK 1.620.2 (NuGet package Microsoft.Direct3D.D3D12), Microsoft's licence.
+
+bin\msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll
+    Microsoft Visual C++ Redistributable, distributable code under the Visual Studio licence terms.
+
+bin\dlss\nvngx_dlss.dll, nvngx_dlssd.dll, nvngx_dlssg.dll
+    NVIDIA DLSS (Super Resolution, Ray Reconstruction, Frame Generation), NVIDIA's licence
+    (bin\streamline\nvngx_dlss.license.txt).
+
+bin\streamline\*
+    NVIDIA Streamline SDK and Reflex, NVIDIA's licences (bin\streamline\license.txt, reflex.license.txt,
+    nis.license.txt).
+
+bin\fsr\amd_fidelityfx_*_dx12.dll
+    AMD FidelityFX SDK (loader, upscaler, frame generation), MIT licence.
+
+Built into bin\larp.exe: egui (MIT or Apache-2.0), the Inter typeface (SIL Open Font License 1.1), libdeflate (MIT),
+libopus (BSD 3-clause), D3D12 Memory Allocator (MIT), NVIDIA Image Scaling (MIT); RenoDX's tone mapping approach
+(MIT). Built into Bandaid.exe: egui / eframe (MIT or Apache-2.0) and the Rust crates in the source's Cargo.lock
+under their own licences.
+
+No game files are part of this package: you need your own legally owned copy of the game.

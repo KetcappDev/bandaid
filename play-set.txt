@@ -1,0 +1,183 @@
+# play-set.txt: the default speed-up switches scripts\launch.ps1 sets at each launch (options.ini's play_set = off
+# skips them). One LARP_ switch a line, NAME=value; lines starting with # are comments. options.ini and env.ini
+# are applied after this file.
+LARP_PERF_OVERLAY=1
+LARP_DEFER=1
+LARP_DEFER_WORKERS=8
+LARP_INSN_RECORD=1
+LARP_D3D12_BACKGROUND=0
+LARP_PATCH_CLZERO=1
+LARP_FEED_COPY=unlocked
+LARP_HEAP_LOOKS=lean
+LARP_HEAP_AHEAD=1
+LARP_FEED_SEND=prepared
+LARP_TRIM=1
+LARP_QOS=high
+LARP_REPLAY=lean
+LARP_EXEC_BATCH=1
+LARP_OPUS=lib
+LARP_INFLATE=libdeflate
+LARP_PIECES=fast
+LARP_PIECES_TAKE=apart
+LARP_TEX_AHEAD=1
+LARP_CHAIN_PRIO=0
+LARP_LOCK_BOOST=1
+LARP_CORES=0
+LARP_XLATE_PLACE=slow-first
+LARP_NO_BOOST=1
+LARP_XLATE_LEVEL=title
+LARP_PC_ORDER=0
+LARP_ARENA_KEEP=256
+LARP_HOST_DEDUPE=1
+LARP_EXEC_HELP=1
+LARP_COPY_FAST=1
+LARP_VIEW_LEAKS=1
+LARP_VIEW_FINISH_GUARD=1
+LARP_AUDIO_MIX_UNLOCK=1
+LARP_APU_AHEAD=1
+LARP_DSP_AHEAD=1
+LARP_MADE_YIELD=1
+LARP_CARD_MARKS=lists
+# 2: the warm-up draw binds stand-in targets of the pipeline's formats, so that the driver compiles the pipeline.
+LARP_MESH_WARM=2
+LARP_PIPE_SKIP=wide
+# In-place reads of the fed graphics heap (the feed regions need it).
+LARP_INPLACE=1
+LARP_PORT_FILL=1
+LARP_PLAIN_VIEWS=1
+LARP_DIRECT_MESH=0
+LARP_CONTROLS=mnk
+LARP_MOUSE_THREAD=1
+# The mouse read on its own high-priority thread (LARP_MOUSE_THREAD above is an older name for it, not read).
+LARP_RAWINPUT_THREAD=1
+# Presents on a high-priority queue of their own, not behind the next frame's draws on the graphics queue (smoother
+# frame pacing).
+LARP_PRESENT_QUEUE=1
+LARP_AUDIO_HELPER=fast
+LARP_BACKBUFFER_BUDGET=fit
+LARP_MEMORY_SAVER=1
+LARP_DRIVER_CACHE_TRIM=1
+LARP_COMPILE_ASYNC=1
+LARP_MENU=imgui
+LARP_COPY_SLABS=1
+LARP_ONE_MAKER=1
+LARP_BUFFER_AHEAD=1
+LARP_PLANE_COMPOSITE=1
+LARP_HEAP_COPY_COMPACT=1
+LARP_TABLE_NATIVE=1
+LARP_PLAIN_PLACED=1
+LARP_PLAIN_TARGETS=1
+LARP_BIND_LEAN=1
+LARP_SAFECOPY_FAST=1
+LARP_FEED_REGIONS=1
+LARP_PASS_KEPT=1
+LARP_BUFOBJ_DIFF=1
+LARP_BUFOBJ_DIFF_WATCH=1
+LARP_FEED_LEAN=1
+LARP_BEHIND=1
+LARP_SUBRENDER_LPT=dyn
+LARP_LPT_DYNAMIC_POP=1
+LARP_LIGHTING_SPLIT=1
+LARP_LIGHTING_SPLIT_3WAY=1
+LARP_LIGHTING_SPLIT_4WAY=1
+LARP_P11_SPLIT=1
+LARP_LIGHTING_BOOST=1
+LARP_RT_PHASE_BOOST=1
+LARP_PSO_CACHE=1
+LARP_CAS_TO_LOCK_ADD=1
+LARP_DIV4_PATCH=1
+LARP_FAST_SCAN_4DA9EC0=1
+LARP_LPT_HEAD_FIRST=1
+LARP_FRAME_RING_PAGES=512
+LARP_FRAME_RING_PAGE=256
+LARP_REMAKE=1
+LARP_REMAKE_FILL=1
+LARP_REMAKE_BIND=1
+LARP_REMAKE_DIRECT=1
+LARP_REMAKE_ADDRESS=1
+LARP_REMAKE_MATERIAL=1
+LARP_REMAKE_WORDS=1
+LARP_BIND_PLAN=1
+LARP_AUDIO_PLACE=0
+LARP_MESH_EXACT=1
+LARP_CORES_REST=0
+LARP_SLOW_REST=0
+LARP_XLATE_STAY=0
+LARP_OVERLAY_OURS=1
+LARP_MENU=imgui
+LARP_JOB_FUTEX=0
+LARP_FLAT_NATIVE=1
+# Persistent tables holding the whole-heap raw view are placed once.
+LARP_FED_PLACED_ONCE=1
+# A flat table copy is made once a list for the same words.
+LARP_FLAT_MEMO=1
+# Opus output kept by the packets before it (bit-identical, up to 256 MB).
+LARP_OPUS_CACHE=1
+# Thread placement (the one-minute benchmark, three rounds, downtown panning):
+# Builders on slow cores first and moved to the fast ones when the game waits (LARP_XLATE_PLACE=slow-first), lock
+# holder raise (LARP_LOCK_BOOST=1), wake-up boost off (LARP_NO_BOOST=1), builders at the game's top level
+# (LARP_XLATE_LEVEL=title), PC priority order off (LARP_PC_ORDER=0). Against all of them 0: the same average, 1% low
+# 28.6 vs 26.7 fps, p99 31.9 vs 32.7 ms. LARP_CHAIN_PRIO, LARP_CORES, LARP_CORES_REST, LARP_SLOW_REST, LARP_XLATE_STAY
+# stay 0. Slow cores first acts only on processors with two kinds of core.
+# DLSS at Quality (0.667 of the output size), named so that a save whose upscaler is off uses it too.
+LARP_UPSCALER_SCALE=quality
+LARP_UPSCALER=dlss
+# Pipeline compiler threads.
+# The once-made views map: one sweep a frame at most and room for 65,536 views (a sweep of the whole map under its
+# lock at every miss stalls the builder threads when new things stream in).
+LARP_ONCE_WIDE=1
+# The menu and panels in the oplite look, drawn with ImGui; needs LARP_OVERLAY_OURS=1 and LARP_MENU=imgui (set above).
+LARP_MENU_LOOK=oplite
+# Storage (texture) workers: at most 4, below normal priority, mip reads too. LARP_S3_FAST_CLEAR=1: alias-pool zeroing
+# by the card's fast clear from known layouts.
+LARP_DSTORAGE_MIP_NORMAL_PRIO=0
+LARP_S3_FAST_CLEAR=1
+# The recompiled title functions.
+LARP_RECOMP=1
+# Keyboard driving: W/S gas and brake, Shift/Ctrl lean, mouse buttons the shoulders, in the driver's seat.
+LARP_KEYBOARD_DRIVING=1
+# Card-side switches.
+LARP_SHADER_DENSE_USER_DATA=1
+LARP_GFX_SMALL_ROOT=1
+LARP_DEEP_BARRIERS=1
+LARP_NARROW_RESTORE=1
+LARP_CARD_COPY_BARRIERS=1
+LARP_V2_NARROW_RT_BARRIERS=1
+# Off: compacting each streamed-in structure added work in the frames of fast turns.
+LARP_RT_OWN_COMPACTION=0
+LARP_RT_CRITICAL_RESIDENCY=1
+LARP_RT_TRIM_IDLE_SPARES=1
+LARP_RT_DEFERRED_SWAP=1
+LARP_RT_ALLOW_DATA_ACCESS=1
+LARP_RT_SITE_HEAP_STRUCTURES=1
+LARP_PLANE_MAIN_HEAP=1
+LARP_BUDGET_ZERO_AT_CLOSE=1
+LARP_ASYNC_RESIDENT=1
+LARP_MIPS_READ_POOL=1
+LARP_MIPS_FAST_EMPTY_DRAIN=1
+LARP_PACKFILE_CACHE=1
+LARP_KEEP_DRAWN_PIPELINES=1
+LARP_KEEP_LASTING_PIPELINES=1
+LARP_PSO_IDLE_HYDRATE=1
+LARP_PREWARM_TIER=full
+LARP_DISCARD_ZERO=auto
+# Off:
+LARP_COPY_MEMO=0
+LARP_DESC_WAIT_ON_ADDR=0
+LARP_SENDPREP=0
+LARP_GPU_UNTILE_SW4KB=0
+LARP_HOST_OFFLOCK_PREP=0
+LARP_NATIVE_FENCE_WAIT=0
+LARP_FILL_AT_CLOSE=0
+LARP_FIX_BOUND_SPLIT_RENDER_RES=0
+LARP_SLOW_WATCH=1
+# The shader translator's instruction reverter: it recognises what the console's compiler made of an operation
+# the console's chip lacks and writes the operation back, for every shader (by the shape of the code, never by a
+# shader's name). 0x1f = the five exact rules (divide, clamp, 24-bit masks, waterfall loops, proven offset bounds).
+# 0x10000000 = the plain multiply in place of the console's zero-guarded one (not exact: 0 x infinity is NaN here
+# and 0 on the console). 0x40000000 = no 2 GiB bound on buffer offsets. Card time in the game, downtown panning:
+# 20.2 ms a frame without, 19.1 ms with. LARP_SHADER_REVERT=1 is the exact rules alone; 0 is off.
+LARP_SHADER_REVERT=0x5000001f
+# No replacement shaders: every shader is the translation's (19.1 to 18.4 ms a frame against the replacements).
+# The package ships no bin\shader-replace.
+LARP_SHADER_REPLACE=0

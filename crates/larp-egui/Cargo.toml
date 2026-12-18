@@ -1,0 +1,27 @@
+[package]
+name = "larp-egui"
+description = "The layer's in-game drawing with egui (emilk, MIT or Apache-2.0): the settings menu, the performance panel, the cores window and the strips over the frame, painted straight into the present's Direct3D 12 command list."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+egui = { version = "0.38.1", default-features = false, features = ["default_fonts"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Security",
+    "Win32_System_Threading",
+] }
+
+[lints]
+workspace = true

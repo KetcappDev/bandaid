@@ -1,0 +1,2 @@
+﻿# The game's folder (the one that holds its .exe), or the full path of its program, on the next line.
+# Lines starting with # are comments; scripts\launch.ps1 reads the first other line.

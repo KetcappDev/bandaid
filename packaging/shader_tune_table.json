@@ -1,0 +1,79 @@
+{
+  "schema": "larp.shader_tune_table.v1",
+  "version": 1,
+  "cache_discipline": "PARTIAL",
+  "base_commit": "5560409",
+  "baseline_env": {
+    "LARP_GFX_ULDC_S3": "1",
+    "LARP_FLM3": "1 (default)",
+    "LARP_E3_MESH_FOLD_DYN": "1 (default)",
+    "LARP_E3_FMAD_CONTRACT": "1 (default)",
+    "LARP_E3_NATIVE_F16_EXT": "1 (default)"
+  },
+  "screened_shaders_total": 95,
+  "verified_count": 3,
+  "calibrated_pix_16cycle_vs_matched_5560409_s3": {
+    "b1_inc_pred5090_ms": -0.20582,
+    "b1_comb_ci95_ms": 0.0422,
+    "b1_tuned_pred5090_ms": -0.09259,
+    "b1_ctrl_pred5090_ms": 0.11323,
+    "b1_tile_mae": 0.3685,
+    "b4_inc_pred5090_ms": -0.00928,
+    "b4_comb_ci95_ms": 0.02917,
+    "b4_tuned_pred5090_ms": -0.01419,
+    "b4_ctrl_pred5090_ms": -0.00491,
+    "b4_tile_mae": 0.7288,
+    "nan_inf_count": 0
+  },
+  "shaders": {
+    "5e197ce95da2d6ad": {
+      "stage": "cs",
+      "knobs": {
+        "licm_mode": "Off",
+        "d2_deschoist": "Off",
+        "sink_lca": "Off",
+        "f16_narrow": "ShortExact",
+        "load_vec_span": 0
+      },
+      "verified_stage1_wincli_abi_v2": true,
+      "verified_stage2_pix_16cyc": true,
+      "stage1_delta_pct": -3.8439,
+      "stage1_ci95_pct": [-4.6565, -3.2147],
+      "stage1_a_us": 27.888,
+      "stage1_b_us": 26.816,
+      "pix_biomes": ["b4", "b1"]
+    },
+    "6697dff15287e544": {
+      "stage": "cs",
+      "knobs": {
+        "licm_mode": "Off",
+        "d2_deschoist": "Off",
+        "sink_lca": "Off",
+        "f16_narrow": "ShortExact",
+        "load_vec_span": 0
+      },
+      "verified_stage1_wincli_abi_v2": true,
+      "verified_stage2_pix_16cyc": true,
+      "stage1_delta_pct": -7.8835,
+      "stage1_ci95_pct": [-9.0911, -6.8905],
+      "stage1_a_us": 18.672,
+      "stage1_b_us": 17.2,
+      "pix_biomes": ["b4", "b1"]
+    },
+    "9938c251a313fe28": {
+      "stage": "cs",
+      "knobs": {
+        "licm_mode": "GuaranteedReads",
+        "demand_sink": "ExitLoadsOnly",
+        "load_vec_span": 192
+      },
+      "verified_stage1_wincli_abi_v2": true,
+      "verified_stage2_pix_16cyc": true,
+      "stage1_delta_pct": -2.9121,
+      "stage1_ci95_pct": [-3.5908, -2.1782],
+      "stage1_a_us": 32.416,
+      "stage1_b_us": 31.472,
+      "pix_biomes": ["b4", "b1"]
+    }
+  }
+}

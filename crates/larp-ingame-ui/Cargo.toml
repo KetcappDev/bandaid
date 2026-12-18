@@ -1,0 +1,11 @@
+[package]
+name = "larp-ingame-ui"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+larp-ui.workspace = true
+
+[dev-dependencies]
+larp-ui = { workspace = true, features = ["soft"] }

@@ -1,0 +1,7 @@
+# Build output (cargo), and what a launch writes beside the scripts.
+/target
+/launcher/target
+/logs
+/benchmarks
+/bug-reports
+**/*.rs.bk
