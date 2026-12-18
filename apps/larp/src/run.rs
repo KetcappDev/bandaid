@@ -372,6 +372,10 @@ pub fn run(
     crate::letterbox::install(&hash, image.base(), image.info().size_of_image as usize);
     crate::hooks::rain_height_range(&hash, image.base());
     crate::weather::install(&hash, image.base());
+    // Rainy weather types that rain (build 1.0.2.1; LARP_RAIN_FIX=0 leaves it out): beside the weather fix, on or off.
+    if larp_game::hooks::hooks(&hash).is_some() {
+        crate::rain::install(image.base());
+    }
     // The mouse on the world map (build 1.0.2.1 only), before the title runs.
     // SAFETY: the mapped title image; no title thread runs yet.
     unsafe { larp_hle::mapmouse::install(image.base()) };

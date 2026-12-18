@@ -36,6 +36,7 @@ mod tupdate_trace;
 mod translate;
 mod vehfree;
 mod vehlock;
+mod rain;
 mod weather;
 mod ziplogs;
 
