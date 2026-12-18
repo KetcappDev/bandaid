@@ -276,9 +276,11 @@ fn on_page(s: &State, page: usize) -> Vec<usize> {
         // The live switches, then where the groups run. (The benchmark's buttons first, only in a test build's run,
         // `LARP_BENCH=1`.)
         let bench: Vec<usize> = if larp_gpu::bench_on() { (0..BENCH_BUTTONS.len()).map(|k| BENCH_ROW - k).collect() } else { Vec::new() };
+        // The 0.0.1 cores' switch first, and only where there are efficient cores to place on.
+        let cores_001 = larp_gpu::slow_first_available().then_some(CORES_001);
         return bench
             .into_iter()
-            .chain((0..LIVE.len()).map(|k| LIVE_ROW - k))
+            .chain(cores_001.into_iter().chain((0..LIVE.len()).filter(|&k| k != CORES_001)).map(|k| LIVE_ROW - k))
             .chain((0..PLACE.len()).map(|k| PLACE_ROW - k))
             .collect();
     }
@@ -380,6 +382,7 @@ fn bench_live(key: &str, on: bool) -> bool {
         "lockraise" => 4,
         "bprio" => 5,
         "audio" => 6,
+        "cores001" => CORES_001,
         _ => return false,
     };
     if !(LIVE[k].available)() {
@@ -489,7 +492,24 @@ fn always() -> bool {
 }
 
 /// The count of the live switches (the rows of the Performance page that switch while the game runs).
-const LIVE_COUNT: usize = 7;
+const LIVE_COUNT: usize = 8;
+/// The live switch that puts the cores back as 0.0.1 had them ([`LIVE`]'s last; shown first, and only on a processor
+/// with efficient cores).
+const CORES_001: usize = 7;
+
+/// Whether the cores are as 0.0.1 had them: the builders and the layer's threads where Windows puts them (thread
+/// placement off), the builders at their own level, the audio helpers on the slow cores.
+fn cores_001_now() -> bool {
+    !larp_gpu::slow_first_now() && !larp_gpu::builder_level_now() && larp_gpu::audio_slow_now()
+}
+
+/// On: the cores as 0.0.1 had them ([`cores_001_now`]). Off: this release's (builders on the slow cores first, at the
+/// game's top level, the audio helpers where Windows puts them).
+fn set_cores_001(on: bool) {
+    larp_gpu::set_slow_first(!on);
+    larp_gpu::set_builder_level(!on);
+    larp_gpu::set_audio_slow(on);
+}
 static LIVE: [Live; LIVE_COUNT] = [
     Live {
         label: "Builders",
@@ -584,6 +604,19 @@ static LIVE: [Live; LIVE_COUNT] = [
         set: |on| {
             larp_gpu::set_audio_slow(on);
         },
+    },
+    Live {
+        label: "0.0.1 core optimization: let Windows pin",
+        on: "On",
+        off: "Off",
+        unavailable: "One class of core",
+        about: "On: the cores as 0.0.1 had them. Windows places the builders and the layer's background threads \
+            (Thread placement off), the builders run at their own level (Builder priority off), and the audio helpers \
+            run on the efficient cores (Audio helpers on slow cores on). Off: this release's set. Shown only on a \
+            processor with efficient cores.",
+        available: larp_gpu::slow_first_available,
+        now: cores_001_now,
+        set: set_cores_001,
     },
 ];
 

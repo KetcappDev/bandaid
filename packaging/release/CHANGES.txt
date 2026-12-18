@@ -11,6 +11,8 @@ What changed since 0.0.2
     20.2 ms to 18.4 ms. Where the processor sets the frame rate, the frame rate stays the same.
   - The first start compiles every pipeline again (the shaders changed): about 20 minutes on a six-core processor.
   - F10 menu: the Threads page.
+    On processors with efficient cores it has "0.0.1 core optimization: let Windows pin" (off by default):
+    on, Windows places the builders and background threads as in 0.0.1.
   - F9, compact step: a new counter, a rounded pill at the top left. It shows the frame rate on the screen (with
     frame generation the shown rate, and after it the rate the game makes), the game's share of the processor,
     the longer of the game's update and render in ms, and how busy the card is. An amber mark appears
